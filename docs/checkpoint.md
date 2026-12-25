@@ -12,7 +12,7 @@ See the two original task attachments for scope. The final override replaces the
 | H5–H7, I–J | Functional client and browser verification | 18 states, six widths, axe and Selenium |
 | K | Faults and benchmarks | Baseline and recovery measured, partial fault coverage |
 | L | Docs, evidence, briefing and video | Local PDF and captioned screen sequence |
-| M | Publication and CI | Local workflow, remote status pending |
+| M | Publication and CI | Public repository created, workflow verification pending |
 
 Windows host, Ryzen 7 6800H, 16 logical CPUs, 16,387,997,696 bytes RAM, 118,521,942,016 bytes free on C. WSL2 Ubuntu-24.04 present. Docker 29.10.2 with 7,935,496,192 bytes available, Compose 5.8.1. Node 24.20.0, npm 11.19.0, Chrome 159.0.8154.113, Git 2.48.1. No native Java, Maven, FFmpeg, gh or psql on PATH. Using isolated Compose project dfl_lab and Maven 3.9.11 Temurin 21. Boot 4.1.4 selected for OSS support. Local-only secrets in ignored .env.
 ## Evidence and gaps
@@ -20,4 +20,6 @@ Windows host, Ryzen 7 6800H, 16 logical CPUs, 16,387,997,696 bytes RAM, 118,521,
 The [test output](../evidence/java-tests.txt) records eleven passing tests plus one conditional Selenium test. The [separate WebDriver run](../evidence/selenium.txt) passed. See [settlement](../evidence/settlement-final.txt), [fault injection](../evidence/faults.txt), [restore](../evidence/restore.txt) and the [independent oracle](../evidence/final-oracle.txt). The baseline ran before the first commit. Measurements are local and retained alongside the code. The first test fixtures remain in the database, so repeated snapshots include earlier pending captures.
 
 The real-service environment uses Compose instead of Testcontainers. The remaining verification gaps include a controlled SERIALIZABLE comparison, direct crash injection at each Kafka acknowledgement boundary, a separate 100-account randomized benchmark, exhaustive API schema checks, live portfolio comparisons, screen reader and React Profiler runs, and a sustained benchmark of the optimized stack. The recorded walkthrough uses captured stills rather than continuous footage. Redis and gRPC were omitted because the database and HTTP receipt path cover the required boundaries.
+The Java SBOM scan identified four high-severity findings in LZ4 and Snappy. After pinning LZ4 1.11.4 and Snappy 1.1.10.9, the Java suite passed and Trivy reported zero high or critical findings for the 124-component inventory. The npm audit returned zero vulnerabilities. Gitleaks scanned the initial commit with no findings.
+
 

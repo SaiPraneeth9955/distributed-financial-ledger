@@ -50,4 +50,4 @@ jobs:
       - name: Secret scan
         run: docker run --rm -v "$PWD:/source:ro" zricethezav/gitleaks:v8.30.0 git --redact /source
       - name: Dependency scan
-        run: docker run --rm -v "$PWD/target:/scan:ro" aquasec/trivy:0.69.3 fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 /scan
+        run: docker run --rm -v "$PWD/target:/scan:ro" aquasec/trivy:0.69.3 sbom --severity HIGH,CRITICAL --exit-code 1 /scan/bom.json

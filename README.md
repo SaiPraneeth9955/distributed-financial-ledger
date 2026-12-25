@@ -51,7 +51,7 @@ A financial command commits its audit record, idempotency result and outbox even
 |---|---|
 | Duplicate reservation | 100 identical requests returned one result |
 | Concurrent debit | Ten of 64 attempts succeeded at each of 1, 8 and 32 clients |
-| Accounting oracle | Zero invalid journals and zero balance drift across 70,844 journals and 252 accounts at the sampled checkpoint |
+| Accounting oracle | Zero invalid journals and zero balance drift across 71,061 journals and 322 accounts at the sampled checkpoint |
 | Lost response and process interruption | Recovered the original response and one receipt with six journal legs |
 | Batch restart | Five committed exceptions survived an injected failure. Restart produced all 12 in the first fixture |
 | Database restore | 1.497 s for a local dump and restore with matching aggregate checks |
