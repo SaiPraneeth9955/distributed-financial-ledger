@@ -2,7 +2,7 @@
 
 A Java 21 and PostgreSQL ledger for testing whether a payment retains one financial effect when requests repeat, acknowledgements disappear and an asynchronous worker stops. All accounts and settlement receipts are synthetic.
 
-[Engineering brief](docs/briefing.pdf) · [Captioned walkthrough](docs/demo.mp4) · [Design review](docs/ui-design-review.md) · [Evidence](evidence/manifest.json)
+[Engineering brief](docs/briefing.pdf) · [49-second walkthrough](docs/demo.mp4) · [Design review](docs/ui-design-review.md) · [Evidence](evidence/manifest.json)
 
 ![Account statement](docs/screens/statement-1440.png)
 
@@ -70,7 +70,7 @@ npm --prefix web audit
 Get-Content -Raw scripts/oracle.sql | docker exec -i dfl_lab-db-1 psql -X -U owner -d ledger
 ```
 
-The browser check requires Chrome and the settlement fixture created by exercise.mjs. The scripts update evidence files. Verify the original checksums before running them. Use `node scripts/evidence.mjs generate` to record a new manifest after local verification. Run `node scripts/faults.mjs` only on an isolated stack. The load test creates permanent synthetic reservations and takes about 11 minutes.
+The video can be recorded with node web/record.mjs after the settlement fixture, using FFmpeg on PATH or the FFMPEG environment variable. The browser check requires Chrome and the settlement fixture created by exercise.mjs. The scripts update evidence files. Verify the original checksums before running them. Use `node scripts/evidence.mjs generate` to record a new manifest after local verification. Run `node scripts/faults.mjs` only on an isolated stack. The load test creates permanent synthetic reservations and takes about 11 minutes.
 
 ## Documentation
 

@@ -1,64 +1,85 @@
 [
   {
-    "text": "The statement shows the spendable balance and every posting in UTC.",
+    "text": "The account statement shows the available balance and each confirmed posting.",
     "startMs": 0,
-    "endMs": 5000,
+    "endMs": 2900,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "Reserve 123.45 USD from operating cash for supplier payments.",
-    "startMs": 5000,
-    "endMs": 10000,
+    "startMs": 2900,
+    "endMs": 5800,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "The reservation debits the source and credits the reserved liability.",
-    "startMs": 10000,
-    "endMs": 15000,
+    "text": "The journal debits operating cash and credits the reserve account.",
+    "startMs": 5800,
+    "endMs": 9100,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "Capture moves funds to clearing. The signed receipt releases them to the recipient.",
-    "startMs": 15000,
-    "endMs": 20000,
+    "text": "Capture moves funds to clearing. The worker delivers a signed simulated receipt.",
+    "startMs": 9100,
+    "endMs": 13800,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "The controller posts a compensating entry. The original journal remains visible.",
-    "startMs": 20000,
-    "endMs": 25000,
+    "text": "The accepted receipt settles the payment. Each journal reference has two equal legs.",
+    "startMs": 13800,
+    "endMs": 20600,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "A one-cent mismatch stays pending. The batch preserves the observed amount.",
-    "startMs": 25000,
-    "endMs": 30000,
+    "text": "The controller reverses the transfer with a reason. The original entries remain.",
+    "startMs": 20600,
+    "endMs": 26400,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "The worker tracks each aggregate version in a durable inbox.",
-    "startMs": 30000,
-    "endMs": 35000,
+    "text": "The batch compares each capture with simulated receipts. A one-cent variance remains pending.",
+    "startMs": 26400,
+    "endMs": 30400,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "A failed refresh identifies stale data and keeps the last confirmed values visible.",
-    "startMs": 35000,
-    "endMs": 40000,
+    "text": "The delivery counters distinguish queued events from unprocessed broker messages.",
+    "startMs": 30400,
+    "endMs": 33400,
     "timestampMs": null,
     "confidence": null
   },
   {
-    "text": "After recovery, the operator can refresh delivery diagnostics.",
-    "startMs": 40000,
-    "endMs": 45000,
+    "text": "A failed refresh marks the last confirmed values as stale.",
+    "startMs": 33400,
+    "endMs": 36400,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "A successful refresh restores the current delivery state.",
+    "startMs": 36400,
+    "endMs": 39200,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "At one, eight and 32 clients, ten debits succeeded and 54 exceeded the balance.",
+    "startMs": 39200,
+    "endMs": 44100,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "After the API and worker stopped, the original response returned with one receipt and six legs.",
+    "startMs": 44100,
+    "endMs": 49000,
     "timestampMs": null,
     "confidence": null
   }
