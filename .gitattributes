@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+mvnw text eol=lf
+*.sql text eol=lf
+evidence/** -text
+docs/screens/*.png binary
+docs/design/*.png binary

@@ -1,0 +1,28 @@
+SET
+                                                                              QUERY PLAN                                                                               
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..222410.87 rows=128 width=78) (actual time=39.040..41.835 rows=128 loops=1)
+   Buffers: shared hit=896 read=151 dirtied=20
+   ->  LockRows  (cost=0.42..1176343.17 rows=677 width=78) (actual time=0.163..2.948 rows=128 loops=1)
+         Buffers: shared hit=896 read=151 dirtied=20
+         ->  Index Scan using relay_order on outbox_events o  (cost=0.42..1176336.40 rows=677 width=78) (actual time=0.152..2.774 rows=128 loops=1)
+               Filter: ((published IS NULL) AND (NOT dead) AND (due <= now()) AND ((SubPlan 1) = 0))
+               Rows Removed by Filter: 127
+               Buffers: shared hit=643 read=151
+               SubPlan 1
+                 ->  Aggregate  (cost=8.44..8.45 rows=1 width=8) (actual time=0.004..0.004 rows=1 loops=255)
+                       Buffers: shared hit=642 read=127
+                       ->  Index Only Scan using relay_predecessor on outbox_events prev  (cost=0.42..8.44 rows=1 width=0) (actual time=0.004..0.004 rows=0 loops=255)
+                             Index Cond: ((tenant = o.tenant) AND (aggregate = o.aggregate) AND (version < o.version))
+                             Heap Fetches: 3
+                             Buffers: shared hit=642 read=127
+ Planning:
+   Buffers: shared hit=225 read=4
+ Planning Time: 3.162 ms
+ JIT:
+   Functions: 17
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 1.514 ms (Deform 0.622 ms), Inlining 0.000 ms, Optimization 2.735 ms, Emission 36.152 ms, Total 40.401 ms
+ Execution Time: 336.715 ms
+(23 rows)
+

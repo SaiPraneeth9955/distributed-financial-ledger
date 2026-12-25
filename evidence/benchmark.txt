@@ -1,0 +1,12 @@
+Overspend 1 10 54
+{"clients":1,"seconds":60,"elapsed":60.0086723,"errors":0,"count":4929,"perSecond":82.13812789189139,"p50":11.8,"p95":15.02,"p99":18.45,"health":{"queued":12357,"dead":0,"retries":0,"lag":0,"failed":0,"exceptions":12}}
+{"clients":1,"seconds":60,"elapsed":60.009154800000005,"errors":0,"count":4206,"perSecond":70.08930577372504,"p50":11.82,"p95":16.64,"p99":80.88,"health":{"queued":20017,"dead":0,"retries":0,"lag":0,"failed":0,"exceptions":12}}
+{"clients":1,"seconds":60,"elapsed":60.00883489999999,"errors":0,"count":4705,"perSecond":78.40512164317992,"p50":12.4,"p95":16.1,"p99":19.12,"health":{"queued":28808,"dead":0,"retries":0,"lag":0,"failed":0,"exceptions":12}}
+Overspend 8 10 54
+{"clients":8,"seconds":60,"elapsed":60.04233660000001,"errors":0,"count":5553,"perSecond":92.48474184130933,"p50":58.04,"p95":252.72,"p99":403.11,"health":{"queued":48686,"dead":0,"retries":0,"lag":0,"failed":0,"exceptions":12}}
+{"clients":8,"seconds":60,"elapsed":60.046537600000036,"errors":0,"count":9080,"perSecond":151.21604613552265,"p50":34.18,"p95":150.49,"p99":239.13,"health":{"queued":66530,"dead":0,"retries":0,"lag":0,"failed":0,"exceptions":12}}
+{"clients":8,"seconds":60,"elapsed":60.05588220000005,"errors":0,"count":9257,"perSecond":154.13977217372377,"p50":33.79,"p95":149.16,"p99":225.8,"health":{"queued":84802,"dead":0,"retries":0,"lag":0,"failed":0,"exceptions":12}}
+Overspend 32 10 54
+{"clients":32,"seconds":60,"elapsed":60.695919800000034,"errors":0,"count":5152,"perSecond":84.88214721807374,"p50":243.81,"p95":1097.78,"p99":1996.81,"health":{"queued":103429,"dead":0,"retries":0,"lag":0,"failed":0,"exceptions":12}}
+{"clients":32,"seconds":60,"elapsed":60.20527630000003,"errors":0,"count":7434,"perSecond":123.47754975754502,"p50":215.33,"p95":482.77,"p99":1215.65,"health":{"queued":118175,"dead":0,"retries":0,"lag":0,"failed":0,"exceptions":12}}
+{"clients":32,"seconds":60,"elapsed":60.224634300000034,"errors":0,"count":8671,"perSecond":143.97762810491645,"p50":200.7,"p95":389.98,"p99":511.16,"health":{"queued":135396,"dead":0,"retries":0,"lag":0,"failed":0,"exceptions":12}}

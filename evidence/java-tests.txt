@@ -1,0 +1,9 @@
+Batch 082a9d3f-e46d-40d9-9169-1ac7d0650e9b executions 6 and 7, first chunk 5, total 36 missing, journal unchanged
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.61 s -- in ledger.BookTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in ledger.BrowserTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.149 s -- in ledger.ContractTest
+Commit, rollback, Batch metadata and Kafka verified. PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.078 s -- in ledger.FeasibilityTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 1
+[INFO] CycloneDX: Creating BOM version 1.6 with 124 component(s)
+[INFO] BUILD SUCCESS

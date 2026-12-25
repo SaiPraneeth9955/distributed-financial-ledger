@@ -1,0 +1,8 @@
+Restored restore_bdc8c1564cd74967ba18a74cbe80e888 in 1497 ms
+SET
+journal|582|0
+balances|108|31595850761880
+receipts|56|15797915668992
+exceptions|20|0
+outbox|398|398
+inbox|398|1203

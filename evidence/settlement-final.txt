@@ -1,0 +1,17 @@
+Requeued 0 failed deliveries
+Tenant, role, fraction and range checks passed
+{"scenario":"SUCCESS","id":"cae7038c-4245-4c92-860d-30ae807ad7cc","state":"SETTLED","legs":6}
+{"scenario":"DUPLICATE","id":"4f962566-e12e-4efe-87a1-a4e0a4949e66","state":"SETTLED","legs":6}
+{"scenario":"MISSING","id":"551cbfed-1069-4172-82ed-659d365f8d8a","state":"PENDING","legs":4}
+{"scenario":"MISMATCH","id":"4ddee0bd-9668-4bfa-bbb9-63d3db05ab52","state":"PENDING","legs":4}
+{"scenario":"OUT_OF_ORDER","id":"43daf9ef-947b-4ae6-ae1f-3bb1db9098f4","state":"PENDING","legs":4}
+{"scenario":"LOST","id":"36f98e05-fdc6-4f0e-8286-590104c84fff","state":"SETTLED","legs":6}
+{"scenario":"TIMEOUT","id":"3e093246-7d0a-4789-aab8-63582f627bca","state":"SETTLED","legs":6}
+{"scenario":"TEMPORARY","id":"c8a9f270-abb4-4de3-b35b-9226fe9122ba","state":"SETTLED","legs":6}
+{"scenario":"REFUSED","id":"c99a7700-bdca-47e6-89c5-efd892501259","state":"FAILED","legs":6}
+Batch {
+  id: 'fdb975c9-0707-46dc-8fb2-a33ff1697b09',
+  status: 'COMPLETED',
+  execution: 8
+} exceptions 14
+Operational state { queued: 0, dead: 0, retries: 0, lag: 0, failed: 3, exceptions: 22 }

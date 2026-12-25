@@ -1,0 +1,2 @@
+dfl_lab-kafka-1 137.14% 399.8MiB / 1.025GiB
+dfl_lab-db-1 0.02% 57.94MiB / 640MiB

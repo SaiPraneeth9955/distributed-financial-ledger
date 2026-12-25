@@ -1,0 +1,53 @@
+name: Ledger verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.20.0'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: node scripts/evidence.mjs verify
+      - run: npm ci --prefix web
+      - run: npm --prefix web run lint
+      - run: npm --prefix web run build
+      - run: npm --prefix web audit
+      - run: pwsh ./init.ps1
+      - run: docker compose -p dfl_lab up -d --wait db kafka
+      - run: docker compose -p dfl_lab exec -T db sh /docker-entrypoint-initdb.d/roles.sh
+      - run: docker run --rm --network dfl_lab_default --env-file .env -v "$PWD:/work" -w /work maven:3.9.11-eclipse-temurin-21 mvn -B -ntp verify
+      - run: docker compose -p dfl_lab up -d api worker
+      - name: Wait for API
+        run: curl --retry 30 --retry-all-errors --retry-delay 2 -fsS http://localhost:8080/ -o /dev/null
+      - run: node scripts/exercise.mjs
+      - run: node web/browser.mjs
+      - name: Selenium
+        run: |
+          set -a
+          source .env
+          set +a
+          BROWSER_TESTS=true sh mvnw -B -Dtest=BrowserTest test
+      - run: sh mvnw -B org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeAggregateBom
+      - run: npm --prefix web sbom --sbom-format cyclonedx > target/frontend-bom.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verification
+          path: |
+            target/*bom*
+            target/surefire-reports/*.txt
+            evidence/browser.json
+      - name: Secret scan
+        run: docker run --rm -v "$PWD:/source:ro" zricethezav/gitleaks:v8.30.0 git --redact /source
+      - name: Dependency scan
+        run: docker run --rm -v "$PWD/target:/scan:ro" aquasec/trivy:0.69.3 fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 /scan

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Payment event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "eventType",
+    "schemaVersion",
+    "tenantId",
+    "aggregateId",
+    "aggregateVersion",
+    "occurredAt",
+    "correlationId",
+    "payload"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "tenantId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "aggregateId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "correlationId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "eventType": {
+      "type": "string",
+      "pattern": "^payment\\.(INITIATED|RESERVED|CAPTURED|PENDING|SETTLED|FAILED|REVERSED)$"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "aggregateVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "scenario",
+        "amount",
+        "currency"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "INITIATED",
+            "RESERVED",
+            "CAPTURED",
+            "PENDING",
+            "SETTLED",
+            "FAILED",
+            "REVERSED"
+          ]
+        },
+        "scenario": {
+          "enum": [
+            "SUCCESS",
+            "DUPLICATE",
+            "MISSING",
+            "MISMATCH",
+            "OUT_OF_ORDER",
+            "LOST",
+            "TIMEOUT",
+            "TEMPORARY",
+            "REFUSED"
+          ]
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000000
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "INR",
+            "EUR"
+          ]
+        }
+      }
+    }
+  }
+}

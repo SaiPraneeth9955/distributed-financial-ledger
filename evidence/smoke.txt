@@ -1,0 +1,8 @@
+2026-12-25T03:42:06.868Z  INFO 83 --- [           main] ledger.FeasibilityTest                   : Starting FeasibilityTest using Java 21.0.9 with PID 83 (started by root in /work)
+2026-12-25T03:42:11.018Z  INFO 83 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-25T03:42:20.242Z  INFO 83 --- [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.2
+2026-12-25T03:42:21.686Z  INFO 83 --- [           main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.2
+Commit, rollback, Batch metadata and Kafka verified. PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.88 s -- in ledger.FeasibilityTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

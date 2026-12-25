@@ -1,0 +1,25 @@
+SET
+ journals | invalid 
+----------+---------
+    70844 |       0
+(1 row)
+
+ accounts | drift 
+----------+-------
+      252 |     0
+(1 row)
+
+  state   | count 
+----------+-------
+ SETTLED  |    17
+ REVERSED |   102
+ FAILED   |     3
+ RESERVED | 70163
+ PENDING  |    45
+(5 rows)
+
+ queued | lag 
+--------+-----
+      0 |   0
+(1 row)
+

@@ -1,0 +1,65 @@
+[
+  {
+    "text": "The statement shows the spendable balance and every posting in UTC.",
+    "startMs": 0,
+    "endMs": 5000,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Reserve 123.45 USD from operating cash for supplier payments.",
+    "startMs": 5000,
+    "endMs": 10000,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "The reservation debits the source and credits the reserved liability.",
+    "startMs": 10000,
+    "endMs": 15000,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Capture moves funds to clearing. The signed receipt releases them to the recipient.",
+    "startMs": 15000,
+    "endMs": 20000,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "The controller posts a compensating entry. The original journal remains visible.",
+    "startMs": 20000,
+    "endMs": 25000,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "A one-cent mismatch stays pending. The batch preserves the observed amount.",
+    "startMs": 25000,
+    "endMs": 30000,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "The worker tracks each aggregate version in a durable inbox.",
+    "startMs": 30000,
+    "endMs": 35000,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "A failed refresh identifies stale data and keeps the last confirmed values visible.",
+    "startMs": 35000,
+    "endMs": 40000,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "After recovery, the operator can refresh delivery diagnostics.",
+    "startMs": 40000,
+    "endMs": 45000,
+    "timestampMs": null,
+    "confidence": null
+  }
+]

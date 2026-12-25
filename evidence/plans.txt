@@ -1,0 +1,38 @@
+BEGIN
+SET
+SELECT 100000
+ANALYZE
+                                                     QUERY PLAN                                                      
+---------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2332.26..2332.36 rows=40 width=16) (actual time=4.001..4.006 rows=40 loops=1)
+   Buffers: local hit=576
+   ->  Sort  (cost=2332.26..2332.75 rows=198 width=16) (actual time=4.000..4.002 rows=40 loops=1)
+         Sort Key: journal DESC
+         Sort Method: top-N heapsort  Memory: 28kB
+         Buffers: local hit=576
+         ->  Seq Scan on fixture  (cost=0.00..2326.00 rows=198 width=16) (actual time=0.014..3.892 rows=800 loops=1)
+               Filter: ((journal < 80000) AND (tenant = 2) AND (account = 42))
+               Rows Removed by Filter: 99200
+               Buffers: local hit=576
+ Planning:
+   Buffers: shared hit=23
+ Planning Time: 0.289 ms
+ Execution Time: 4.049 ms
+(14 rows)
+
+CREATE INDEX
+ANALYZE
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..134.26 rows=40 width=16) (actual time=0.036..0.055 rows=40 loops=1)
+   Buffers: local hit=22 read=3
+   ->  Index Scan using fixture_tenant_account_journal_idx on fixture  (cost=0.42..666.27 rows=199 width=16) (actual time=0.035..0.052 rows=40 loops=1)
+         Index Cond: ((tenant = 2) AND (account = 42) AND (journal < 80000))
+         Buffers: local hit=22 read=3
+ Planning:
+   Buffers: shared hit=17, local read=1
+ Planning Time: 0.172 ms
+ Execution Time: 0.069 ms
+(9 rows)
+
+ROLLBACK

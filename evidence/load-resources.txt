@@ -1,0 +1,4 @@
+dfl_lab-kafka-1 19.64% 372.2MiB / 1.025GiB
+dfl_lab-db-1 100.58% 131.7MiB / 640MiB
+dfl_lab-api-1 23.71% 350.4MiB / 850MiB
+dfl_lab-worker-1 1.57% 259.4MiB / 700MiB
