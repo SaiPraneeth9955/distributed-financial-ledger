@@ -1,2 +1,4 @@
 # SHA-256 checksum for evidence/secret-scan.txt, verified by scripts/evidence.mjs.
 f37a1ff90be23077a4ac8f133f7275c83267b549:evidence/manifest.json:generic-api-key:45
+# Verified SHA-256 digest of the authenticated browser report.
+140cdf5122d41c6e6e2f98d912b7378453ec0b1a:evidence/manifest.json:generic-api-key:36
