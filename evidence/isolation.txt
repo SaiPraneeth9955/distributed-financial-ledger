@@ -1,0 +1,10 @@
+isolation=READ_COMMITTED clients=1 accepted=10 rejected=54 serializationFailures=0 retries=0 p50ms=4 p95ms=15
+isolation=SERIALIZABLE clients=1 accepted=10 rejected=54 serializationFailures=0 retries=0 p50ms=4 p95ms=10
+isolation=READ_COMMITTED clients=8 accepted=10 rejected=54 serializationFailures=0 retries=0 p50ms=7 p95ms=99
+isolation=SERIALIZABLE clients=8 accepted=10 rejected=48 serializationFailures=61 retries=55 p50ms=5 p95ms=120
+isolation=READ_COMMITTED clients=32 accepted=10 rejected=54 serializationFailures=0 retries=0 p50ms=50 p95ms=112
+isolation=SERIALIZABLE clients=32 accepted=10 rejected=54 serializationFailures=92 retries=92 p50ms=67 p95ms=219
+fixture tenant=cb1e501d-f5f9-452e-be6f-ca9186ee44e1 accounts=100 seed=4096 reservations=10000 elapsedMs=78546 drift=0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 103.8 s -- in ledger.IsolationStudyTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

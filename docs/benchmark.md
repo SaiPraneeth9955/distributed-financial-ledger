@@ -22,4 +22,21 @@ There were zero request errors in 58,987 measured reservations. Each overdraft t
 The statement fixture took 4.049 ms before indexing and 0.069 ms after indexing in one run. [Query plans](../evidence/plans.txt) and [relay plan](../evidence/relay-plan.txt) show actual buffer use. The tests measured one isolation strategy and the upgrade was tested by draining an existing queue. These measurements cannot quantify a sustained throughput improvement.
 
 The four-container stack used about 1.06 GiB at the sampled idle point and 1.09 GiB during one load sample. The database reached 100.58% of one CPU in the load sample. These are point measurements. They exclude the host, browser, Docker VM and build tooling. [Idle](../evidence/stack.txt) · [Load](../evidence/load-resources.txt)
+## Isolation comparison and deterministic fixture
+
+The opt-in Java study used 64 requests per cell, ten cents of available balance, a fixed executor and up to five retries for SQLSTATE 40001. The service ran on the same database and used the same posting function. The study used a fresh tenant and random seed 4096 for 10,000 reservations across 100 customer accounts. It checked the resulting balances against a separate in-memory model and verified all journal pairs. The fixture completed in 78.546 seconds without balance drift.
+
+| Isolation | Clients | Accepted | Rejected | Exhausted | Serialization failures | Retries | p95 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Read committed | 1 | 10 | 54 | 0 | 0 | 0 | 15 |
+| Serializable | 1 | 10 | 54 | 0 | 0 | 0 | 10 |
+| Read committed | 8 | 10 | 54 | 0 | 0 | 0 | 99 |
+| Serializable | 8 | 10 | 48 | 6 | 61 | 55 | 120 |
+| Read committed | 32 | 10 | 54 | 0 | 0 | 0 | 112 |
+| Serializable | 32 | 10 | 54 | 0 | 92 | 92 | 219 |
+
+The serializable experiment exhausted its retry budget on six requests at eight clients. Neither approach overspent. These are single small samples with a shared connection pool. The comparison supports the choice of ordered row locks for this workload. [Raw study](../evidence/isolation.txt)
+
+To reproduce, add `-e ISOLATION_STUDY=true` to the Maven container command in the README and replace `verify` with `test -Dtest=IsolationStudyTest`. This creates a new synthetic tenant.
+
 

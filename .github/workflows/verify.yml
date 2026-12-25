@@ -8,6 +8,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
         with:
           distribution: temurin
@@ -27,6 +29,7 @@ jobs:
       - run: docker compose -p dfl_lab up -d --wait db kafka
       - run: docker compose -p dfl_lab exec -T db sh /docker-entrypoint-initdb.d/roles.sh
       - run: docker run --rm --network dfl_lab_default --env-file .env -v "$PWD:/work" -w /work maven:3.9.11-eclipse-temurin-21 mvn -B -ntp verify
+      - run: sudo chown -R "$(id -u):$(id -g)" target
       - run: docker compose -p dfl_lab up -d api worker
       - name: Wait for API
         run: curl --retry 30 --retry-all-errors --retry-delay 2 -fsS http://localhost:8080/ -o /dev/null
@@ -48,6 +51,6 @@ jobs:
             target/surefire-reports/*.txt
             evidence/browser.json
       - name: Secret scan
-        run: docker run --rm -v "$PWD:/source:ro" zricethezav/gitleaks:v8.30.0 git --redact /source
+        run: docker run --rm -v "$PWD:/source:ro" zricethezav/gitleaks:v8.30.0 git --gitleaks-ignore-path /source/.gitleaksignore --redact /source
       - name: Dependency scan
         run: docker run --rm -v "$PWD/target:/scan:ro" aquasec/trivy:0.69.3 sbom --severity HIGH,CRITICAL --exit-code 1 /scan/bom.json

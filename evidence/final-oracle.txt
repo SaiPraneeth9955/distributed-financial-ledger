@@ -1,12 +1,12 @@
 SET
  journals | invalid 
 ----------+---------
-    71061 |       0
+    81227 |       0
 (1 row)
 
  accounts | drift 
 ----------+-------
-      322 |     0
+      432 |     0
 (1 row)
 
   state   | count 
@@ -14,7 +14,7 @@ SET
  SETTLED  |    22
  REVERSED |   133
  FAILED   |     4
- RESERVED | 70173
+ RESERVED | 80233
  PENDING  |    60
 (5 rows)
 

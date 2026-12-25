@@ -51,13 +51,13 @@ A financial command commits its audit record, idempotency result and outbox even
 |---|---|
 | Duplicate reservation | 100 identical requests returned one result |
 | Concurrent debit | Ten of 64 attempts succeeded at each of 1, 8 and 32 clients |
-| Accounting oracle | Zero invalid journals and zero balance drift across 71,061 journals and 322 accounts at the sampled checkpoint |
+| Accounting oracle | Zero invalid journals and zero balance drift across 81,227 journals and 432 accounts at the sampled checkpoint |
 | Lost response and process interruption | Recovered the original response and one receipt with six journal legs |
 | Batch restart | Five committed exceptions survived an injected failure. Restart produced all 12 in the first fixture |
 | Database restore | 1.497 s for a local dump and restore with matching aggregate checks |
 | Statement plan | 4.049 ms before and 0.069 ms after indexing the temporary fixture |
 
-The original relay accumulated 135,396 unpublished events during 58,987 measured reservations. The upgraded relay cleared that backlog, exposing a second bottleneck in the consumer. The [benchmark report](docs/benchmark.md) records the original latency distributions, hardware, query plans and limitations.
+A separate 100-account fixture verified 10,000 seeded reservations against an independent model. The original relay accumulated 135,396 unpublished events during 58,987 measured reservations. The upgraded relay cleared that backlog, exposing a second bottleneck in the consumer. The [benchmark report](docs/benchmark.md) records the original latency distributions, hardware, query plans and limitations.
 
 ## Reproduce the checks
 
