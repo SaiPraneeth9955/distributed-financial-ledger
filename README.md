@@ -2,11 +2,11 @@
 
 A Java 21 and PostgreSQL ledger for testing whether a payment retains one financial effect when requests repeat, acknowledgements disappear and an asynchronous worker stops. All accounts and settlement receipts are synthetic.
 
-[Engineering brief](docs/briefing.pdf) · [86.7-second walkthrough](docs/demo.mp4) · [Design review](docs/ui-design-review.md) · [Evidence](evidence/manifest.json)
+[Engineering brief](docs/briefing.pdf) · [86.7-second walkthrough](docs/demo.mp4) · [Interface and accessibility](docs/ui-design-review.md) · [Evidence](evidence/manifest.json)
 
 [![Verification](https://github.com/SaiPraneeth9955/distributed-financial-ledger/actions/workflows/verify.yml/badge.svg)](https://github.com/SaiPraneeth9955/distributed-financial-ledger/actions/workflows/verify.yml)
 
-[Overview](#what-the-system-demonstrates) · [Startup](#run-locally) · [Architecture](#architecture-and-accounting) · [API](#api-guide) · [Benchmarks](#benchmark-protocol) · [Recovery](#local-recovery-runbook) · [Security](#security-and-threat-model) · [Reproduction](#operating-the-local-fixture)
+[Overview](#what-the-system-demonstrates) · [Operations](#financial-operations-workspace) · [Startup](#run-locally) · [Architecture](#architecture-and-accounting) · [API](#api-guide) · [Benchmarks](#benchmark-protocol) · [Recovery](#local-recovery-runbook) · [Security](#security-and-threat-model) · [Reproduction](#operating-the-local-fixture)
 
 ![Account statement](docs/screens/statement-1440.png)
 
@@ -436,13 +436,41 @@ The manifest covers raw timings, oracle outputs, browser captures, the technical
 The GitHub workflow runs the Maven suite against Compose, checks the TypeScript build and lint, exercises the API and Chromium, runs Java WebDriver, creates dependency inventories and scans the repository and Java dependencies. Long-running load and process interruption studies are separate local experiments. The workflow verifies the archived evidence before running its own fixtures.
 
 
-## Authenticated verification
+## Financial operations workspace
 
-The statement-first interface was compared against four live deployments and six additional local portfolio projects. Its account selector and financial heading leave room for the journal, with a single native workspace selector. The detail view carries the timeline and both financial legs. On narrow displays the statement uses labeled amounts while the other dense tables scroll in their own regions.
+### From a balance to its journal
 
-![Comparison against live portfolio deployments](docs/screens/portfolio-comparison.png)
+The statement keeps the selected account, currency and available balance together. Each posting shows the UTC time, action and balance after the entry. A journal reference opens the payment history, where an operator can follow the funds from reservation through settlement.
 
-The browser audit tested nine views at six widths, including a validation error and keyboard focus return. The statement reload took 76 ms to reach the largest contentful paint in a warm local session. Maximum observed layout shift was 0.00525. The measured navigation times were 116–223 ms. The separate React profiler captured 35 commits with a median render duration of 0.9 ms. This is laboratory evidence with limited interaction samples. See [the UI review](docs/ui-design-review.md) for methodology and limitations.
+The journal below shows a **123.45 USD transfer** in reverse chronological order. Read from the bottom up. Reference 70844 reserves the funds, 70845 moves them to clearing and 70846 credits Supplier payments. Reference 70847 reverses the transfer. Both the original settlement and its compensation remain visible.
+
+![Journal with paired debit and credit entries for reservation, capture, settlement and reversal](docs/screens/journal.png)
+
+### Investigate an exception
+
+The reconciliation workspace places the captured amount beside the simulated receipt. A one-cent difference leaves the payment pending in clearing. The analyst can open the payment from the exception row, inspect the posted legs and export the snapshot for review. The audit history shows the actor, reason and correlation ID for each transition.
+
+[Payment history](docs/screens/settlement.png) · [Reconciliation exceptions](docs/screens/exceptions.png) · [Audit history](docs/screens/audit.png) · [Delivery recovery](docs/screens/recovery.png)
+
+### Reading financial records on smaller screens
+
+On wide screens, right-aligned amounts and separate debit and credit columns make paired entries easy to check. At 390 pixels the statement places the debit, credit and resulting balance on labeled lines. The account and available balance stay visible above the postings. Dense journal and audit tables use their own scrolling regions.
+
+![Operating cash statement on a 390-pixel screen with labeled amounts and running balances](docs/screens/statement-390.png)
+
+### Authenticated accessibility and performance
+
+Chrome 159 on Windows exercised nine views at six widths from 360 to 1920 pixels. The browser checked the accessibility tree and ran selected axe rules on each view. The 54 viewport checks found no page-level overflow or controls extending beyond the viewport. The selected rules reported zero violations. Keyboard testing confirmed that Enter opens the payment form, Tab stays inside it and Escape returns focus to the initiating button after a validation error.
+
+| Local measurement | Observed result |
+|---|---:|
+| Largest contentful paint on a warm authenticated statement reload | 76 ms |
+| Maximum cumulative layout shift window during the journey | 0.00525 |
+| Workspace selection to loading completion | 116–223 ms |
+| Journal page size | 80 rows |
+| React render duration across 35 commits in a separate profiling build | 0.9 ms median, 15.8 ms maximum |
+
+The browser measurements include test instrumentation. Eight recorded event durations give too little evidence for an INP estimate. Manual screen-reader testing remains outstanding. [Authenticated browser results](evidence/authenticated.json) · [Chrome trace](evidence/trace.json) · [React profile](evidence/react-profile.json) · [Interface review](docs/ui-design-review.md)
 
 ## Reproduce the checks
 
@@ -463,7 +491,7 @@ The video can be recorded with node web/record.mjs after the settlement fixture,
 - [API and request examples](docs/api.md) · [Event contract](docs/payment-event-v1.schema.json)
 - [Threat model](docs/security.md) · [Local recovery](docs/recovery.md)
 - [Benchmark protocol and results](docs/benchmark.md) · [Verification ledger](docs/checkpoint.md)
-- [Interface research and design decisions](docs/ui-design-review.md) · [Interview questions](docs/interview.md)
+- [Financial workflows and accessibility](docs/ui-design-review.md) · [Interview questions](docs/interview.md)
 
 The stack uses Spring Boot 4.1.4, Spring MVC, Spring Security, Hibernate, Spring Data JPA, Spring Batch, Flyway, PostgreSQL 17, Kafka 4.1.2, React 19 and TypeScript. The [dependency tree](evidence/dependencies.txt) and CycloneDX inventories record exact versions.
 
