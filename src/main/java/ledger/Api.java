@@ -15,7 +15,7 @@ import static org.springframework.http.HttpStatus.*;
 import static ledger.Book.*;
 
 @RestController
-@Profile("!worker")
+@Profile("!worker & !migrate")
 @RequestMapping("/api/v1")
 class Api {
     private final Book book;
@@ -64,7 +64,9 @@ class Api {
     @PostMapping("/payments")
     @PreAuthorize("hasAnyRole('OPERATOR','CONTROLLER')")
     Result reserve(HttpServletRequest r,@RequestHeader("Idempotency-Key") String key,@RequestBody Transfer body) {
-        return book.reserve(actor(r),key,body);
+        Result result=book.reserve(actor(r),key,body);
+        Fault.hit("after-commit",result.id());
+        return result;
     }
 
     @PostMapping("/payments/{id}/capture")
@@ -157,7 +159,7 @@ class Api {
 }
 
 @RestController
-@Profile("!worker")
+@Profile("!worker & !migrate")
 class Csrf {
     @GetMapping("/csrf")
     CsrfToken token(CsrfToken token) { return token; }

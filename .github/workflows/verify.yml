@@ -35,6 +35,10 @@ jobs:
         run: curl --retry 30 --retry-all-errors --retry-delay 2 -fsS http://localhost:8080/ -o /dev/null
       - run: node scripts/exercise.mjs
       - run: node web/browser.mjs
+      - run: node web/contracts.mjs
+        env:
+          TEST_DB: dfl_lab-db-1
+      - run: node web/acceptance.mjs
       - name: Selenium
         run: |
           set -a
@@ -50,6 +54,8 @@ jobs:
             target/*bom*
             target/surefire-reports/*.txt
             evidence/browser.json
+            evidence/contracts.json
+            evidence/authenticated.json
       - name: Secret scan
         run: docker run --rm -v "$PWD:/source:ro" zricethezav/gitleaks:v8.30.0 git --gitleaks-ignore-path /source/.gitleaksignore --redact /source
       - name: Dependency scan

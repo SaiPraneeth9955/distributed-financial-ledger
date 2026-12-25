@@ -40,3 +40,11 @@ console.log(await api('/payments/'+reserved.id))
 The internal POST /internal/receipt endpoint requires X-Worker, X-Time, X-Nonce and X-Signature. The signature covers the exact UTF-8 body prefixed with timestamp and nonce. It is not part of the browser workflow.
 
 HTTP errors include 400 for malformed inputs, 401 for authentication failures, 403 for insufficient permission or CSRF, 404 for an inaccessible account or payment, 409 for conflicts, 422 for invalid financial values and 503 for database availability failures. The X-Request-ID response header correlates the request to its log entry.
+## Contract checks
+
+The live OpenAPI document exposed 19 paths and 22 method operations. The harness checked all paths, successful response declarations, security metadata and CSRF headers for browser commands. It validated typed results, account views and batch reports with Ajv, checked five real outbox documents against the event schema and rejected invalid versions and payloads. The schema uses the common JSON Schema keywords supported by the installed validator. The harness checks the state and version relationship separately.
+
+The HTTP suite exercised malformed and missing fields, negative, zero, fractional and overflowing amounts, unsupported currencies, identical accounts, conflicting request keys, unauthorized roles, cross-tenant identifiers, invalid cursors, CSRF, origin checks and signed receipt replay. It compared the payment and source balance before and after the rejection sequence. The valid receipt produced one settlement and six legs. The repeated nonce returned 409. The export was checked for a restricted character set. The generated OpenAPI read models that use maps still have broad schemas. The test validates selected response shapes and does not exercise every error on every route.
+
+[Contract results](../evidence/contracts.json) · [Event schema](payment-event-v1.schema.json) · [Test harness](../web/contracts.mjs)
+

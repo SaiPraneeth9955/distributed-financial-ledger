@@ -21,7 +21,7 @@ import jakarta.servlet.http.*;
 import java.io.IOException;
 
 @Configuration
-@Profile("!worker")
+@Profile("!worker & !migrate")
 @EnableMethodSecurity
 class Access {
     @Bean BCryptPasswordEncoder encoder() { return new BCryptPasswordEncoder(12); }

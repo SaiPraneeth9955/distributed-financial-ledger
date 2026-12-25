@@ -11,7 +11,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import static ledger.Book.*;
 
 @RestController
-@Profile("!worker")
+@Profile("!worker & !migrate")
 @RequestMapping("/api/v1/recovery")
 @PreAuthorize("hasRole('CONTROLLER')")
 class Recovery {
@@ -45,5 +45,6 @@ class Recovery {
             update dead_letters set replayed=now() where body=(select body::text from outbox_events where tenant=? and id=?)
             and replayed is null""",actor.tenant(),id);
         book.audit(actor,id,"REPLAY","Retry original outbox event");
+        Fault.hit("replay",id);
     }
 }

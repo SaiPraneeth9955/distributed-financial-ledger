@@ -1,20 +1,21 @@
 import {readFileSync} from 'node:fs'
 import {randomUUID} from 'node:crypto'
 import assert from 'node:assert/strict'
-const base = 'http://localhost:8080'
+const base = process.env.LEDGER_URL || 'http://localhost:8080'
 const password = readFileSync('.env','utf8').match(/^DEMO_PASSWORD=(.+)$/m)[1]
 export async function session(username='north.controller') {
   let cookie, csrf
-  async function request(path, body, key=randomUUID(), expected=200) {
+  async function request(path, body, key=randomUUID(), expected=200,extra={}) {
     const headers = {cookie:cookie||'', 'Idempotency-Key':key}
     if (csrf) headers['X-CSRF-TOKEN']=csrf
     if(body!==undefined) headers['Content-Type']=body instanceof URLSearchParams?'application/x-www-form-urlencoded':'application/json'
+    Object.assign(headers,extra)
     const result=await fetch(base+path,{headers,method:body===undefined?'GET':'POST',
       body:body instanceof URLSearchParams?body:JSON.stringify(body),signal:AbortSignal.timeout(20000)})
     if(result.headers.has('set-cookie')) cookie=result.headers.get('set-cookie').split(';')[0]
     const data=await result.text()
     assert.equal(result.status,expected,path+' '+data.slice(0,220))
-    return data?JSON.parse(data):null
+    return data?(result.headers.get("content-type")?.startsWith("text/csv")?data:JSON.parse(data)):null
   }
   csrf=(await request('/csrf')).token
   await request('/login',new URLSearchParams({username,password}),randomUUID(),204)

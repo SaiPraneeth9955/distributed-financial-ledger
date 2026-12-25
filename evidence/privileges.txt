@@ -1,0 +1,8 @@
+ledger_app|f|f|f|t|f
+settlement_worker|f|f|f|f|f
+poster|t|f|f|t|t
+|t
+1|t
+2|t
+3|t
+4|t

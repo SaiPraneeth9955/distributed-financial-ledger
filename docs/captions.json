@@ -9,77 +9,140 @@
   {
     "text": "Reserve 123.45 USD from operating cash for supplier payments.",
     "startMs": 2900,
-    "endMs": 5800,
+    "endMs": 6000,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "The journal debits operating cash and credits the reserve account.",
-    "startMs": 5800,
-    "endMs": 9100,
+    "startMs": 6000,
+    "endMs": 9300,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "Capture moves funds to clearing. The worker delivers a signed simulated receipt.",
-    "startMs": 9100,
-    "endMs": 13800,
+    "startMs": 9300,
+    "endMs": 13900,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "The accepted receipt settles the payment. Each journal reference has two equal legs.",
-    "startMs": 13800,
-    "endMs": 20600,
+    "startMs": 13900,
+    "endMs": 20500,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "The controller reverses the transfer with a reason. The original entries remain.",
-    "startMs": 20600,
-    "endMs": 26400,
+    "startMs": 20500,
+    "endMs": 26300,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Filter the payment register by state to find transfers still awaiting settlement.",
+    "startMs": 26300,
+    "endMs": 29900,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Search by account name. The results are scoped to this tenant.",
+    "startMs": 29900,
+    "endMs": 33200,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Open a payment to see its lifecycle, journal and any simulated receipt.",
+    "startMs": 33200,
+    "endMs": 37300,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "The journal shows both sides of each transaction under one reference.",
+    "startMs": 37300,
+    "endMs": 43800,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "The audit record identifies the actor, reason and request correlation.",
+    "startMs": 43800,
+    "endMs": 48200,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "The batch compares each capture with simulated receipts. A one-cent variance remains pending.",
-    "startMs": 26400,
-    "endMs": 30400,
+    "startMs": 48200,
+    "endMs": 52100,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Follow the exception to its payment. A mismatch leaves the funds in clearing.",
+    "startMs": 52100,
+    "endMs": 55800,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "The simulated partner amount is evidence. Only the posted journal changes balances.",
+    "startMs": 55800,
+    "endMs": 60800,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "The delivery counters distinguish queued events from unprocessed broker messages.",
-    "startMs": 30400,
-    "endMs": 33400,
+    "startMs": 60800,
+    "endMs": 63900,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "A failed refresh marks the last confirmed values as stale.",
-    "startMs": 33400,
-    "endMs": 36400,
+    "startMs": 63900,
+    "endMs": 66900,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "A successful refresh restores the current delivery state.",
-    "startMs": 36400,
-    "endMs": 39200,
+    "startMs": 66900,
+    "endMs": 69700,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "A controlled debit test and an interrupted settlement show the recovery guarantees.",
+    "startMs": 69700,
+    "endMs": 72000,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "At one, eight and 32 clients, ten debits succeeded and 54 exceeded the balance.",
-    "startMs": 39200,
-    "endMs": 44100,
+    "startMs": 72000,
+    "endMs": 76800,
     "timestampMs": null,
     "confidence": null
   },
   {
     "text": "After the API and worker stopped, the original response returned with one receipt and six legs.",
-    "startMs": 44100,
-    "endMs": 49000,
+    "startMs": 76800,
+    "endMs": 81600,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Each row is a 60-second reservation run. Settlement has a separate workload.",
+    "startMs": 81600,
+    "endMs": 86700,
     "timestampMs": null,
     "confidence": null
   }

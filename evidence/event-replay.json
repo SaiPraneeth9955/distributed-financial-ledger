@@ -1,0 +1,28 @@
+{
+  "event": {
+    "eventId": "fc63d220-d548-4003-abf3-07e2fc0c418f",
+    "payload": {
+      "state": "INITIATED",
+      "amount": 107,
+      "currency": "USD",
+      "scenario": "MISSING"
+    },
+    "tenantId": "8d8d1437-907b-3a79-900a-c5f0ea1f5c73",
+    "eventType": "payment.INITIATED",
+    "occurredAt": "2026-12-25T09:06:32.491617862Z",
+    "aggregateId": "a7435ba7-2db3-49a7-b252-25162a57bc12",
+    "correlationId": "4e0a8cb2-f9f8-4e2c-b290-6bb694ee5121",
+    "schemaVersion": 1,
+    "aggregateVersion": 1
+  },
+  "copies": 100,
+  "rejected": [
+    "{\"eventId\":\"5c8dceac-1713-4fad-ba8f-a1dec22242d1\",\"payload\":{\"state\":\"PENDING\",\"amount\":107,\"currency\":\"USD\",\"scenario\":\"MISSING\"},\"tenantId\":\"8d8d1437-907b-3a79-900a-c5f0ea1f5c73\",\"eventType\":\"payment.PENDING\",\"occurredAt\":\"2026-12-25T09:06:32.491617862Z\",\"aggregateId\":\"14a306f4-179e-4c02-b1fb-a569666d8570\",\"correlationId\":\"4e0a8cb2-f9f8-4e2c-b290-6bb694ee5121\",\"schemaVersion\":1,\"aggregateVersion\":4}",
+    "{\"eventId\":\"9dc2dfc1-e86d-4010-9809-6fee31ee41a2\",\"payload\":{\"state\":\"INITIATED\",\"amount\":107,\"currency\":\"USD\",\"scenario\":\"MISSING\"},\"tenantId\":\"8d8d1437-907b-3a79-900a-c5f0ea1f5c73\",\"eventType\":\"payment.INITIATED\",\"occurredAt\":\"2026-12-25T09:06:32.491617862Z\",\"aggregateId\":\"a7435ba7-2db3-49a7-b252-25162a57bc12\",\"correlationId\":\"4e0a8cb2-f9f8-4e2c-b290-6bb694ee5121\",\"schemaVersion\":1,\"aggregateVersion\":1}",
+    "{\"eventId\":\"fc63d220-d548-4003-abf3-07e2fc0c418f\",\"payload\":{\"state\":\"INITIATED\",\"amount\":107,\"currency\":\"USD\",\"scenario\":\"MISSING\"},\"tenantId\":\"8d8d1437-907b-3a79-900a-c5f0ea1f5c73\",\"eventType\":\"payment.INITIATED\",\"occurredAt\":\"2026-12-25T09:06:32.491617862Z\",\"aggregateId\":\"a7435ba7-2db3-49a7-b252-25162a57bc12\",\"correlationId\":\"4e0a8cb2-f9f8-4e2c-b290-6bb694ee5121\",\"schemaVersion\":2,\"aggregateVersion\":1}",
+    "{\"eventId\":\"fc63d220-d548-4003-abf3-07e2fc0c418f\",\"payload\":{},\"tenantId\":\"8d8d1437-907b-3a79-900a-c5f0ea1f5c73\",\"eventType\":\"payment.INITIATED\",\"occurredAt\":\"2026-12-25T09:06:32.491617862Z\",\"aggregateId\":\"a7435ba7-2db3-49a7-b252-25162a57bc12\",\"correlationId\":\"4e0a8cb2-f9f8-4e2c-b290-6bb694ee5121\",\"schemaVersion\":1,\"aggregateVersion\":1}",
+    "{bad-json"
+  ],
+  "offsets": "GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                   HOST            CLIENT-ID\nsettlement-v1   payments.v1     2          16              16              0               consumer-settlement-v1-3-e41132b9-b2eb-4ce9-8cb4-e4b3f65b357c /172.22.0.5     consumer-settlement-v1-3\nsettlement-v1   payments.v1     0          131             131             0               consumer-settlement-v1-1-b5ba553d-55c9-470b-b92b-8c926d2dcef1 /172.22.0.5     consumer-settlement-v1-1\nsettlement-v1   payments.v1     1          41              41              0               consumer-settlement-v1-2-475edac6-1102-40f4-8394-22f073b60acc /172.22.0.5     consumer-settlement-v1-2",
+  "journals": "3"
+}

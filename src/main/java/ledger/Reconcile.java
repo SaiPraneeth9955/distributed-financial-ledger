@@ -21,7 +21,7 @@ import tools.jackson.databind.ObjectMapper;
 import static ledger.Book.*;
 
 @RestController
-@Profile("!worker")
+@Profile("!worker & !migrate")
 @RequestMapping("/api/v1/batches")
 class Reconcile {
     final JdbcTemplate db;

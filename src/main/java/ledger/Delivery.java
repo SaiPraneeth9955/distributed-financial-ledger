@@ -21,7 +21,7 @@ import java.security.MessageDigest;
 import static ledger.Book.*;
 
 @Component
-@Profile("!worker")
+@Profile("!worker & !migrate")
 @EnableScheduling
 class Relay {
     static final String TOPIC="payments.v1";
@@ -65,6 +65,7 @@ class Relay {
                 due=now()+interval '1 second'*(power(2,attempts)+random()) where id=any(?::uuid[])""",ids(rows));
             return false;
         }
+        Fault.hit("published",rows.getFirst().get("id"));
         db.update("update outbox_events set published=clock_timestamp() where id=any(?::uuid[])",ids(rows));
         return true;
     }
@@ -75,7 +76,7 @@ class Relay {
 }
 
 @RestController
-@Profile("!worker")
+@Profile("!worker & !migrate")
 class Webhook {
     private final Book book;
     private final tools.jackson.databind.ObjectMapper json;
@@ -113,6 +114,8 @@ class Webhook {
             throw new org.springframework.web.server.ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid receipt");
         }
         require(receipt!=null,HttpStatus.BAD_REQUEST,"Invalid receipt");
-        return book.receive(new Actor(receipt.tenant(),"settlement-worker",nonce),nonce,receipt);
+        Result result=book.receive(new Actor(receipt.tenant(),"settlement-worker",nonce),nonce,receipt);
+        Fault.hit("receipt-submitted",receipt.receipt());
+        return result;
     }
 }

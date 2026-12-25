@@ -59,7 +59,10 @@ class Worker {
                     where tenant=? and aggregate=? and version=?)
                 on conflict(tenant,aggregate,version) do nothing""",
                 e.eventId(),tenant,id,e.aggregateVersion(),e.aggregateVersion(),tenant,id,e.aggregateVersion()-1);
-            if(inserted==1) return;
+            if(inserted==1) {
+                Fault.hit("inbox",record.partition()+":"+record.offset()+":"+e.eventId());
+                return;
+            }
         }
         var processed=db.queryForList("select id from worker_inbox where tenant=? and aggregate=? and version=?",
             UUID.class,tenant,id,e.aggregateVersion());
@@ -112,6 +115,8 @@ class Worker {
                 t,id,receipt.receipt(),json.writeValueAsString(receipt));
             return db.queryForMap("select body::text as body,attempt from simulator_receipts where tenant=? and payment=?",t,id);
         });
+        Fault.hit("partner-persisted",id);
+        Fault.checkDelivery();
         String body=(String)saved.get("body");
         if((int)saved.get("attempt")==1) {
             if(p.scenario()==Scenario.TEMPORARY || p.scenario()==Scenario.TIMEOUT) {

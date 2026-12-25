@@ -1,0 +1,1214 @@
+{
+  "browser": "159.0.8154.113",
+  "results": [
+    {
+      "name": "statement",
+      "width": 360,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 7,
+        "button": 45,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 2
+      },
+      "errors": []
+    },
+    {
+      "name": "statement",
+      "width": 390,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 7,
+        "button": 45,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 2
+      },
+      "errors": []
+    },
+    {
+      "name": "statement",
+      "width": 768,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 7,
+        "button": 45,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 2
+      },
+      "errors": []
+    },
+    {
+      "name": "statement",
+      "width": 1024,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 7,
+        "button": 45,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 2
+      },
+      "errors": []
+    },
+    {
+      "name": "statement",
+      "width": 1440,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 7,
+        "button": 45,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 2
+      },
+      "errors": []
+    },
+    {
+      "name": "statement",
+      "width": 1920,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 7,
+        "button": 45,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 2
+      },
+      "errors": []
+    },
+    {
+      "name": "form",
+      "width": 360,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 0,
+        "columnheader": 0,
+        "button": 2,
+        "dialog": 1,
+        "status": 0,
+        "alert": 1,
+        "combobox": 3
+      },
+      "errors": []
+    },
+    {
+      "name": "form",
+      "width": 390,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 0,
+        "columnheader": 0,
+        "button": 2,
+        "dialog": 1,
+        "status": 0,
+        "alert": 1,
+        "combobox": 3
+      },
+      "errors": []
+    },
+    {
+      "name": "form",
+      "width": 768,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 0,
+        "columnheader": 0,
+        "button": 2,
+        "dialog": 1,
+        "status": 0,
+        "alert": 1,
+        "combobox": 3
+      },
+      "errors": []
+    },
+    {
+      "name": "form",
+      "width": 1024,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 0,
+        "columnheader": 0,
+        "button": 2,
+        "dialog": 1,
+        "status": 0,
+        "alert": 1,
+        "combobox": 3
+      },
+      "errors": []
+    },
+    {
+      "name": "form",
+      "width": 1440,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 0,
+        "columnheader": 0,
+        "button": 2,
+        "dialog": 1,
+        "status": 0,
+        "alert": 1,
+        "combobox": 3
+      },
+      "errors": []
+    },
+    {
+      "name": "form",
+      "width": 1920,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 0,
+        "columnheader": 0,
+        "button": 2,
+        "dialog": 1,
+        "status": 0,
+        "alert": 1,
+        "combobox": 3
+      },
+      "errors": []
+    },
+    {
+      "name": "payments",
+      "width": 360,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 6,
+        "button": 45,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 2
+      },
+      "errors": []
+    },
+    {
+      "name": "payments",
+      "width": 390,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 6,
+        "button": 45,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 2
+      },
+      "errors": []
+    },
+    {
+      "name": "payments",
+      "width": 768,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 6,
+        "button": 45,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 2
+      },
+      "errors": []
+    },
+    {
+      "name": "payments",
+      "width": 1024,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 6,
+        "button": 45,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 2
+      },
+      "errors": []
+    },
+    {
+      "name": "payments",
+      "width": 1440,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 6,
+        "button": 45,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 2
+      },
+      "errors": []
+    },
+    {
+      "name": "payments",
+      "width": 1920,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 6,
+        "button": 45,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 2
+      },
+      "errors": []
+    },
+    {
+      "name": "detail",
+      "width": 360,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 9,
+      "roles": {
+        "table": 2,
+        "columnheader": 11,
+        "button": 3,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "detail",
+      "width": 390,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 9,
+      "roles": {
+        "table": 2,
+        "columnheader": 11,
+        "button": 3,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "detail",
+      "width": 768,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 9,
+      "roles": {
+        "table": 2,
+        "columnheader": 11,
+        "button": 3,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "detail",
+      "width": 1024,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 9,
+      "roles": {
+        "table": 2,
+        "columnheader": 11,
+        "button": 3,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "detail",
+      "width": 1440,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 9,
+      "roles": {
+        "table": 2,
+        "columnheader": 11,
+        "button": 3,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "detail",
+      "width": 1920,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 9,
+      "roles": {
+        "table": 2,
+        "columnheader": 11,
+        "button": 3,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "journal",
+      "width": 360,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 80,
+      "roles": {
+        "table": 1,
+        "columnheader": 7,
+        "button": 77,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "journal",
+      "width": 390,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 80,
+      "roles": {
+        "table": 1,
+        "columnheader": 7,
+        "button": 77,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "journal",
+      "width": 768,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 80,
+      "roles": {
+        "table": 1,
+        "columnheader": 7,
+        "button": 77,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "journal",
+      "width": 1024,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 80,
+      "roles": {
+        "table": 1,
+        "columnheader": 7,
+        "button": 77,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "journal",
+      "width": 1440,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 80,
+      "roles": {
+        "table": 1,
+        "columnheader": 7,
+        "button": 77,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "journal",
+      "width": 1920,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 80,
+      "roles": {
+        "table": 1,
+        "columnheader": 7,
+        "button": 77,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "audit",
+      "width": 360,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 6,
+        "button": 3,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "audit",
+      "width": 390,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 6,
+        "button": 3,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "audit",
+      "width": 768,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 6,
+        "button": 3,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "audit",
+      "width": 1024,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 6,
+        "button": 3,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "audit",
+      "width": 1440,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 6,
+        "button": 3,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "audit",
+      "width": 1920,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 40,
+      "roles": {
+        "table": 1,
+        "columnheader": 6,
+        "button": 3,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "batches",
+      "width": 360,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 3,
+      "roles": {
+        "table": 1,
+        "columnheader": 5,
+        "button": 6,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "batches",
+      "width": 390,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 3,
+      "roles": {
+        "table": 1,
+        "columnheader": 5,
+        "button": 6,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "batches",
+      "width": 768,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 3,
+      "roles": {
+        "table": 1,
+        "columnheader": 5,
+        "button": 6,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "batches",
+      "width": 1024,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 3,
+      "roles": {
+        "table": 1,
+        "columnheader": 5,
+        "button": 6,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "batches",
+      "width": 1440,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 3,
+      "roles": {
+        "table": 1,
+        "columnheader": 5,
+        "button": 6,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "batches",
+      "width": 1920,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 3,
+      "roles": {
+        "table": 1,
+        "columnheader": 5,
+        "button": 6,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "exceptions",
+      "width": 360,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 18,
+      "roles": {
+        "table": 1,
+        "columnheader": 4,
+        "button": 21,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "exceptions",
+      "width": 390,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 18,
+      "roles": {
+        "table": 1,
+        "columnheader": 4,
+        "button": 21,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "exceptions",
+      "width": 768,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 18,
+      "roles": {
+        "table": 1,
+        "columnheader": 4,
+        "button": 21,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "exceptions",
+      "width": 1024,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 18,
+      "roles": {
+        "table": 1,
+        "columnheader": 4,
+        "button": 21,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "exceptions",
+      "width": 1440,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 18,
+      "roles": {
+        "table": 1,
+        "columnheader": 4,
+        "button": 21,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "exceptions",
+      "width": 1920,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 18,
+      "roles": {
+        "table": 1,
+        "columnheader": 4,
+        "button": 21,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "operations",
+      "width": 360,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 0,
+      "roles": {
+        "table": 0,
+        "columnheader": 0,
+        "button": 2,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "operations",
+      "width": 390,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 0,
+      "roles": {
+        "table": 0,
+        "columnheader": 0,
+        "button": 2,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "operations",
+      "width": 768,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 0,
+      "roles": {
+        "table": 0,
+        "columnheader": 0,
+        "button": 2,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "operations",
+      "width": 1024,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 0,
+      "roles": {
+        "table": 0,
+        "columnheader": 0,
+        "button": 2,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "operations",
+      "width": 1440,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 0,
+      "roles": {
+        "table": 0,
+        "columnheader": 0,
+        "button": 2,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    },
+    {
+      "name": "operations",
+      "width": 1920,
+      "overflow": 0,
+      "controls": 0,
+      "rows": 0,
+      "roles": {
+        "table": 0,
+        "columnheader": 0,
+        "button": 2,
+        "dialog": 0,
+        "status": 1,
+        "alert": 0,
+        "combobox": 1
+      },
+      "errors": []
+    }
+  ],
+  "latency": [
+    [
+      "Payments",
+      223.16560000000027
+    ],
+    [
+      "Journal",
+      115.94900000000052
+    ],
+    [
+      "Audit",
+      131.6950999999999
+    ],
+    [
+      "Reconciliation",
+      121.28920000000016
+    ],
+    [
+      "Operations",
+      214.8107999999993
+    ]
+  ],
+  "metrics": {
+    "Timestamp": 184274.781596,
+    "AudioHandlers": 0,
+    "AudioWorkletProcessors": 0,
+    "Documents": 5,
+    "Frames": 1,
+    "JSEventListeners": 327,
+    "LayoutObjects": 2239,
+    "MediaKeySessions": 0,
+    "MediaKeys": 0,
+    "Nodes": 8611,
+    "Resources": 17,
+    "ContextLifecycleStateObservers": 18,
+    "V8PerContextDatas": 2,
+    "WorkerGlobalScopes": 0,
+    "UACSSResources": 0,
+    "RTCPeerConnections": 0,
+    "ResourceFetchers": 5,
+    "AdSubframes": 0,
+    "DetachedScriptStates": 0,
+    "ArrayBufferContents": 43,
+    "LayoutCount": 96,
+    "RecalcStyleCount": 268,
+    "LayoutDuration": 0.151658,
+    "RecalcStyleDuration": 0.106739,
+    "DevToolsCommandDuration": 2.404002,
+    "ScriptDuration": 0.29394,
+    "V8CompileDuration": 0,
+    "TaskDuration": 3.531046,
+    "TaskOtherDuration": 0.574707,
+    "ThreadTime": 3.473471,
+    "ProcessTime": 5.467015,
+    "JSHeapUsedSize": 37735428,
+    "JSHeapTotalSize": 97505280,
+    "FirstMeaningfulPaint": 184267.56472,
+    "DomContentLoaded": 184267.423041,
+    "NavigationStart": 184267.380383
+  },
+  "browserStats": {
+    "stats": {
+      "lcp": 76,
+      "cls": 0.0052489711934156375,
+      "events": [
+        40,
+        40,
+        40,
+        24,
+        16,
+        40,
+        40,
+        40
+      ]
+    },
+    "reduced": true,
+    "requests": [
+      [
+        "/assets/index-BHwkoqJG.js",
+        19.099999994039536,
+        210233
+      ],
+      [
+        "/assets/index-Dzj3Nxs5.css",
+        12.599999994039536,
+        5948
+      ],
+      [
+        "/assets/ledger.png",
+        13.299999982118607,
+        530
+      ],
+      [
+        "/api/v1/session",
+        7.9000000059604645,
+        428
+      ],
+      [
+        "/api/v1/accounts",
+        11.199999988079071,
+        17674
+      ],
+      [
+        "/api/v1/accounts",
+        11.899999976158142,
+        17357
+      ],
+      [
+        "/api/v1/accounts",
+        9.5,
+        17158
+      ],
+      [
+        "/api/v1/accounts",
+        16,
+        17674
+      ],
+      [
+        "/api/v1/accounts",
+        13.5,
+        17357
+      ],
+      [
+        "/api/v1/accounts",
+        7.9000000059604645,
+        17158
+      ],
+      [
+        "/api/v1/accounts/50939fbe-16a7-4caa-b81b-7c31ea44a0a8/statement",
+        12.700000017881393,
+        12811
+      ],
+      [
+        "/csrf",
+        5.4000000059604645,
+        460
+      ],
+      [
+        "/api/v1/payments",
+        11.399999976158142,
+        330
+      ],
+      [
+        "/api/v1/accounts",
+        18.599999994039536,
+        17674
+      ],
+      [
+        "/api/v1/accounts",
+        13,
+        17357
+      ],
+      [
+        "/api/v1/accounts",
+        10.599999994039536,
+        17158
+      ],
+      [
+        "/api/v1/payments",
+        116.5,
+        19647
+      ],
+      [
+        "/api/v1/accounts",
+        12,
+        17674
+      ],
+      [
+        "/api/v1/accounts",
+        10.099999994039536,
+        17357
+      ],
+      [
+        "/api/v1/accounts",
+        11,
+        17158
+      ],
+      [
+        "/api/v1/payments/f0451d6a-2183-4360-9d34-cd19c356e9fc",
+        18.30000001192093,
+        5147
+      ],
+      [
+        "/api/v1/accounts",
+        14.599999994039536,
+        17674
+      ],
+      [
+        "/api/v1/accounts",
+        13.299999982118607,
+        17357
+      ],
+      [
+        "/api/v1/accounts",
+        10.900000005960464,
+        17158
+      ],
+      [
+        "/api/v1/journal",
+        20.600000023841858,
+        25035
+      ],
+      [
+        "/api/v1/accounts",
+        17.80000001192093,
+        17674
+      ],
+      [
+        "/api/v1/accounts",
+        14.300000011920929,
+        17357
+      ],
+      [
+        "/api/v1/accounts",
+        14.099999994039536,
+        17158
+      ],
+      [
+        "/api/v1/audit",
+        13.5,
+        11609
+      ],
+      [
+        "/api/v1/accounts",
+        13.299999982118607,
+        17674
+      ],
+      [
+        "/api/v1/accounts",
+        10.299999982118607,
+        17357
+      ],
+      [
+        "/api/v1/accounts",
+        9.399999976158142,
+        17158
+      ],
+      [
+        "/api/v1/batches",
+        11.400000005960464,
+        1052
+      ],
+      [
+        "/api/v1/accounts",
+        8.600000023841858,
+        17674
+      ],
+      [
+        "/api/v1/accounts",
+        8.900000005960464,
+        17357
+      ],
+      [
+        "/api/v1/accounts",
+        7.5999999940395355,
+        17158
+      ],
+      [
+        "/api/v1/batches/9760203b-004c-4bb5-b621-10c751ef0dfc/exceptions",
+        9.800000011920929,
+        3935
+      ],
+      [
+        "/api/v1/accounts",
+        13.599999994039536,
+        17674
+      ],
+      [
+        "/api/v1/accounts",
+        8.899999976158142,
+        17357
+      ],
+      [
+        "/api/v1/accounts",
+        6.300000011920929,
+        17158
+      ],
+      [
+        "/api/v1/health",
+        83.2999999821186,
+        368
+      ],
+      [
+        "/api/v1/recovery",
+        11.400000005960464,
+        302
+      ]
+    ]
+  },
+  "failures": [],
+  "keyboard": "Enter, Tab, Escape and focus return passed"
+}

@@ -18,6 +18,7 @@
     "typescript": "5.9.3",
     "vite": "7.3.8",
     "playwright": "1.59.1",
+    "ajv": "6.15.1",
     "axe-core": "4.11.1",
     "eslint": "9.39.4",
     "typescript-eslint": "8.77.0",

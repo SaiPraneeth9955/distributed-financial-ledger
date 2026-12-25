@@ -22,4 +22,8 @@
 
 **What evidence would you show?** Start with the restored aggregate checks, the independent accounting oracle and the interruption script. Show the failed Batch execution and its restart. Discuss the baseline backlog and distinguish the measured synchronous reservation throughput from settlement throughput.
 
-**What would you harden before deploying?** Move credentials out of the runtime migration path, add authenticated broker transport, separate partner signing from the worker, monitor aged reservations and establish a recovery policy for abandoned Batch jobs. These are design considerations beyond the local implementation.
+**What would you harden before deploying?** Add authenticated broker transport, separate partner signing from the worker, monitor aged reservations and establish a recovery policy for abandoned Batch jobs. These are design considerations beyond the local implementation.
+**Did indexing improve throughput?** The strongest evidence concerns queue stability. The original relay ended at 135,396 unpublished events. The optimized run ended at nine. At 32 clients, the latter two baseline runs had higher request rates. The 32-client warmup also exposed pool exhaustion. A good explanation distinguishes a faster synchronous response from a system that keeps up with its own downstream work.
+
+**Why did a settled payment require replay?** A durable commit can precede the broker acknowledgement. The worker retried the signed submission while the API restarted. The receipt key prevented a second posting. Two versions eventually entered quarantine. Ordered replay restored the inbox without changing the financial effect.
+

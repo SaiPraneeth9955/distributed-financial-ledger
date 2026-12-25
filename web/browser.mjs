@@ -5,7 +5,7 @@ const password=readFileSync('.env','utf8').match(/^DEMO_PASSWORD=(.+)$/m)[1]
 const browser=await chromium.launch({channel:'chrome'})
 const results=[]
 const failures=[]
-const url='http://localhost:8080/'
+const url=(process.env.LEDGER_URL||'http://localhost:8080')+'/'
 mkdirSync('docs/screens',{recursive:true})
 async function signIn(page,login='north.controller'){
   await page.goto(url)

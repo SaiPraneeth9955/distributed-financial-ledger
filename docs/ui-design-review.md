@@ -55,4 +55,14 @@ Chrome 159 on Windows with reduced motion covered 18 states. At 360, 390, 768, 1
 The production bundle was 209.77 kB of JavaScript and 66.06 kB compressed. The sign-in page's Lighthouse mobile lab run scored 100 performance, 100 accessibility and 100 best practices, with 770 ms LCP and zero CLS. This test covered the sign-in route. The authenticated browser journey used a separate layout-shift observer. Fixed table widths reduced the observed maximum shift window from 0.182 to 0.034. The recorded event timings were too sparse to establish INP. Browser memory samples include axe and test overhead.
 
 [Browser measurements](../evidence/browser.json) · [Lighthouse report](../evidence/lighthouse.json) · [Selenium](../evidence/selenium.txt)
+## Authenticated closure review
+
+[Live comparison](screens/portfolio-comparison.png) · [360](screens/contact-360.png) · [390](screens/contact-390.png) · [768](screens/contact-768.png) · [1024](screens/contact-1024.png) · [1440](screens/contact-1440.png) · [1920](screens/contact-1920.png)
+
+Chrome loaded the live AgentLedger, EvalForge, NexusGraph and ContextMatch deployments. The first uses a dark trace with horizontal navigation. The next three use persistent navigation and a release banner, graph inspector or campaign summary. Manifest, Strata, CodeAtlas, QueryPilot and Concord were reviewed from the local sources and captures. The published and current ledger both use the single workspace selector, Georgia account heading, aligned monetary columns and a full-width statement. The account balance links the financial decision to the underlying postings.
+
+The authenticated run covered nine views at six widths. The browser inspected its accessibility tree, ran axe on each view and measured page overflow and visible controls at all widths. The original invalid transfer path disabled the triggering button, so Escape lost focus. The dialog now restores focus after the error clears. Enter, Tab, Escape and focus return passed. The test operated with reduced motion enabled. Dense payment, audit and journal tables use localized horizontal scrolling.
+
+The [authenticated report](../evidence/authenticated.json) includes request timing and AX role counts. The [Chrome trace](../evidence/trace.json) retains task, script, layout and paint timings. An authenticated reload had 76 ms LCP and the journey recorded a 0.00525 maximum CLS window. Navigation measured 116–223 ms from selection through loading resolution. The journal rendered 80 rows. The final heap sample was 37.7 MB with instrumentation. The separate [React profiling build](../evidence/react-profile.json) recorded 35 commits, 0.9 ms median and 15.8 ms maximum render duration. Eight event durations are insufficient for INP. These are local observations, including warm caches and the overhead of browser automation.
+
 

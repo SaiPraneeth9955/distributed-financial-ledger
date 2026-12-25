@@ -1,0 +1,21 @@
+SET
+ journals | invalid 
+----------+---------
+    64822 |       0
+(1 row)
+
+ accounts | drift 
+----------+-------
+       30 |     0
+(1 row)
+
+  state   | count 
+----------+-------
+ RESERVED | 64810
+(1 row)
+
+ queued | lag 
+--------+-----
+      0 |   0
+(1 row)
+

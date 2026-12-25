@@ -1,0 +1,12 @@
+Overspend 1 10 54
+{"clients":1,"seconds":60,"elapsed":60.0033224,"errors":0,"rejected":0,"count":4847,"perSecond":80.77886033857352,"p50":11.78,"p95":16.32,"p99":19.71,"health":{"queued":9,"dead":0,"retries":0,"lag":11,"failed":0,"exceptions":0}}
+{"clients":1,"seconds":60,"elapsed":60.00880810000001,"errors":0,"rejected":0,"count":4657,"perSecond":77.60527408308913,"p50":12.48,"p95":16.77,"p99":19.8,"health":{"queued":13,"dead":0,"retries":0,"lag":2,"failed":0,"exceptions":0}}
+{"clients":1,"seconds":60,"elapsed":60.007242300000016,"errors":0,"rejected":0,"count":4802,"perSecond":80.023674075754,"p50":11.93,"p95":16.9,"p99":20.93,"health":{"queued":67,"dead":0,"retries":0,"lag":0,"failed":0,"exceptions":0}}
+Overspend 8 10 54
+{"clients":8,"seconds":60,"elapsed":60.061814999999974,"errors":0,"rejected":0,"count":7836,"perSecond":130.46558782814012,"p50":35.03,"p95":207.66,"p99":508.3,"health":{"queued":34,"dead":0,"retries":0,"lag":15,"failed":0,"exceptions":0}}
+{"clients":8,"seconds":60,"elapsed":60.05862890000001,"errors":0,"rejected":0,"count":7854,"perSecond":130.77221614694568,"p50":34.76,"p95":215.37,"p99":491.29,"health":{"queued":57,"dead":0,"retries":0,"lag":0,"failed":0,"exceptions":0}}
+{"clients":8,"seconds":60,"elapsed":60.062693800000005,"errors":0,"rejected":0,"count":8220,"perSecond":136.85699857837542,"p50":33.07,"p95":196.34,"p99":497.3,"health":{"queued":42,"dead":0,"retries":0,"lag":9,"failed":0,"exceptions":0}}
+Overspend 32 10 54
+{"clients":32,"seconds":60,"elapsed":60.2891066,"errors":0,"rejected":0,"count":6095,"perSecond":101.09620698874315,"p50":252.5,"p95":587.09,"p99":2006.66,"health":{"queued":10,"dead":0,"retries":0,"lag":10,"failed":0,"exceptions":0}}
+{"clients":32,"seconds":60,"elapsed":60.31606640000001,"errors":0,"rejected":0,"count":6240,"perSecond":103.45502239184482,"p50":246.42,"p95":540.61,"p99":1971.8,"health":{"queued":31,"dead":0,"retries":0,"lag":0,"failed":0,"exceptions":0}}
+{"clients":32,"seconds":60,"elapsed":60.448653300000004,"errors":0,"rejected":0,"count":5421,"perSecond":89.67941722532964,"p50":281.66,"p95":695.93,"p99":2215.8,"health":{"queued":9,"dead":0,"retries":0,"lag":0,"failed":0,"exceptions":0}}

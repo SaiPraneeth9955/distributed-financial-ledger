@@ -56,6 +56,7 @@ function App() {
   const [revision,refresh]=useState(0)
   const [updated,setUpdated]=useState('')
   const dialog=useRef<HTMLDialogElement>(null)
+  const returnFocus=useRef<HTMLElement|null>(null)
   const title=useRef<HTMLHeadingElement>(null)
   const retry=useRef<{payload:string;key:string}|null>(null)
   const selected=accounts.find(a=>a.id===account)
@@ -130,7 +131,11 @@ function App() {
   function inspect(id:string) {
     setDetail(id);setPayment(undefined);setNotice('');setLoading(true);title.current?.focus()
   }
-  function open(name:string){setError('');setForm(name)}
+  function open(name:string){
+    returnFocus.current=document.activeElement as HTMLElement
+    setError('')
+    setForm(name)
+  }
   async function send(url:string,body:object) {
     setBusy(true);setError('');setNotice('')
     const payload=url+JSON.stringify(body)
@@ -243,7 +248,15 @@ function App() {
       {showPaging&&<footer>{cursor.length>0&&<button onClick={()=>setCursor(cursor.slice(0,-1))}>Previous</button>}
         {report&&rows.length===pageSize&&<button onClick={()=>setCursor([...cursor,String(report.cursor||report.id)])}>Older records</button>}</footer>}
     </main>
-    <dialog ref={dialog} onClose={()=>{setForm('');setError('')}} aria-labelledby="dialog-title">
+    <dialog ref={dialog} onClose={()=>{
+      setForm('')
+      setError('')
+      requestAnimationFrame(()=>{
+        const opener=returnFocus.current
+        if(opener?.isConnected&&!opener.matches(':disabled'))opener.focus()
+        else title.current?.focus()
+      })
+    }} aria-labelledby="dialog-title">
       <h2 id="dialog-title">{form}</h2>
       <form onSubmit={submit} key={form}>
         {form==='Reverse payment'?<><p>Return {p&&cash(p.amount,p.currency)} to {p?.sender} through a compensating entry.</p>

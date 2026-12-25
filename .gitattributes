@@ -5,3 +5,6 @@ mvnw text eol=lf
 evidence/** -text
 docs/screens/*.png binary
 docs/design/*.png binary
+docs/captions.json -text
+docs/briefing.pdf binary
+docs/demo.mp4 binary

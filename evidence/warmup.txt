@@ -1,0 +1,7 @@
+
+2026-12-25T05:23:12.382Z  INFO 1 --- [nio-8080-exec-7] ledger.Access$Trace                      : request=d9c4570f-1ab2-4c86-b5bc-a423be9a2dde method=POST status=503 elapsedMs=3022
+2026-12-25T05:23:12.545Z  WARN 1 --- [io-8080-exec-25] org.hibernate.orm.jdbc.error             : HikariPool-1 - Connection is not available, request timed out after 3000ms (total=10, active=10, idle=0, waiting=22)
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 3000ms (total=10, active=10, idle=0, waiting=22)
+2026-12-25T05:23:13.154Z  INFO 1 --- [nio-8080-exec-4] ledger.Access$Trace                      : request=efd8e2b6-2567-4054-87ac-9beea1a01c60 method=POST status=503 elapsedMs=3002
+2026-12-25T05:23:13.385Z  INFO 1 --- [io-8080-exec-15] ledger.Access$Trace                      : request=4eed17b9-6ac7-448c-bef5-794f8d354c2d method=POST status=503 elapsedMs=3001
+

@@ -13,7 +13,7 @@ import tools.jackson.databind.ObjectMapper;
 import static org.springframework.http.HttpStatus.*;
 
 @Service
-@org.springframework.context.annotation.Profile("!worker")
+@org.springframework.context.annotation.Profile("!worker & !migrate")
 @Transactional
 public class Book {
     static final long MAX = 1_000_000_000_000L;
@@ -69,6 +69,7 @@ public class Book {
         db.update("""
             update idempotency_records set response=?::jsonb where tenant=? and operation=? and request_key=?""",
             json.writeValueAsString(result),t,operation,key);
+        if(operation.equals("reserve")) Fault.hit("before-commit",result.id());
         return result;
     }
 
